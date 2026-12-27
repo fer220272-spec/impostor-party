@@ -17,7 +17,7 @@ jobs:
       - name: Montar o projeto Android
         run: |
           mkdir -p app/src/main/assets app/src/main/java/com/impostor/party
-          cp impostor_party.html app/src/main/assets/index.html
+          find . -iname '*.htm*' -not -path './app/*' -exec cp {} app/src/main/assets/index.html \; -quit; test -s app/src/main/assets/index.html
           # Guarda o Tailwind dentro do app para funcionar offline
           curl -fsSL https://cdn.tailwindcss.com/3.4.17 -o app/src/main/assets/tailwind.js
           sed -i 's#https://cdn\.tailwindcss\.com[^"'\'']*#tailwind.js#' app/src/main/assets/index.html
